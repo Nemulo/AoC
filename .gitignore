@@ -1,0 +1,18 @@
+# Puzzle inputs (AoC asks not to publish them)
+input.txt
+input*.txt
+
+# Rust
+target/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
