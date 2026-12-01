@@ -2,35 +2,28 @@
 use std::collections::HashMap;
 use std::io::{self};
 
-fn count_inputs() -> io::Result<HashMap<i32, i32>> {
-    // read file line by line
+fn count_inputs() -> io::Result<HashMap<i64, i64>> {
     let inventory = std::fs::read_to_string("input.txt")?;
 
-    let mut inventory_ids: HashMap<i32, i32> = HashMap::new();
+    let mut inventory_ids: HashMap<i64, i64> = HashMap::new();
     for line in inventory.lines() {
-        let item_id: i32 = line.parse().unwrap();
+        let item_id: i64 = line.parse().unwrap();
         *inventory_ids.entry(item_id).or_insert(0) += 1;
     }
     Ok(inventory_ids)
 }
 
-fn part_1(mut input: HashMap<i32, i32>) -> i32 {
-    let mut items = vec![];
-    for i in 0..3 {
-        items.push(*input.iter().max_by_key(|(_, counts)| *counts).unwrap().0);
-        input.remove(&items[i]);
-    }
-    items.iter().product()
+fn sort_inputs(input: &HashMap<i64, i64>) -> Vec<(i64, i64)> {
+    let mut sorted_data: Vec<_> = input.iter().map(|(k, v)| (*k, *v)).collect::<Vec<_>>();
+    sorted_data.sort_by_key(|(_, count)| *count);
+    sorted_data.reverse();
+    sorted_data
 }
 
-fn part_2(mut input: HashMap<i32, i32>) -> i32 {
-    let mut items = vec![];
-    for i in 0..3 {
-        items.push(*input.iter().min_by_key(|(_, counts)| *counts).unwrap().0);
-        input.remove(&items[i]);
-    }
-    items.iter().product()
-}
 fn main() {
-    println!("Result: {}", part_2(count_inputs().unwrap()))
+    let input = sort_inputs(&count_inputs().unwrap());
+    let part01: i64 = input[..3].iter().map(|(k, _)| *k).product();
+    let part02: i64 = input[input.len() - 3..].iter().map(|(k, _)| *k).product();
+    println!("Part 1: {}", part01);
+    println!("Part 2: {}", part02)
 }
