@@ -2,6 +2,7 @@
 use std::collections::HashMap;
 use std::io::{self};
 
+
 fn count_inputs() -> io::Result<HashMap<i64, i64>> {
     let inventory = std::fs::read_to_string("input.txt")?;
 
